@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    # Docs-only commits don't change the image.
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - '.gitignore'
+      - 'docs/**'
+      - 'screenshots/**'
+  # Weekly rebuild so base-image security fixes reach :latest.
+  schedule:
+    - cron: '17 4 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -49,3 +59,6 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          # Scheduled runs build fresh so `apk upgrade` really fetches new fixes.
+          no-cache: ${{ github.event_name == 'schedule' }}
+          pull: true

@@ -1,6 +1,6 @@
 {
   "name": "homedock",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
   "description": "A tiny, self-hosted start page for grouped app shortcuts.",
